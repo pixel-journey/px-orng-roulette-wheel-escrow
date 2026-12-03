@@ -42,6 +42,11 @@ export function straightPayout(stake: bigint): bigint {
   return (stake * 36n * BigInt(10000 - EDGE_BPS)) / 10000n;
 }
 
+/** Bank reserve required before place: payout minus stake. */
+export function bankExtra(stake: bigint): bigint {
+  return straightPayout(stake) - stake;
+}
+
 export function byte0(randomHex: string): number {
   if (!HEX.test(randomHex)) throw new Error("bad random");
   return parseInt(randomHex.slice(0, 2), 16);
@@ -145,4 +150,8 @@ export function reopen(books: Books, id: string): Books {
   bet.status = "open";
   bet.pocket = null;
   return next;
+}
+
+export function openBetCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "open").length;
 }
