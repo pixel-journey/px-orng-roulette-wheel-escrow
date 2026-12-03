@@ -155,3 +155,8 @@ export function reopen(books: Books, id: string): Books {
 export function openBetCount(books: Books): number {
   return books.bets.filter((b) => b.status === "open").length;
 }
+
+/** Bets waiting for a fresh entropy sample after rejection. */
+export function rerequestCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "rerequest").length;
+}
