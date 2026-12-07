@@ -135,8 +135,7 @@ export function deliver(books: Books, id: string, randomHex: string): Books {
   if (pocket === bet.number) {
     bet.payout = payout.toString();
   } else {
-    bet.payout = "0";
-    next.bank = (BigInt(next.bank) + stake + extra).toString();
+    bet.payout = "0";n    next.bank = (BigInt(next.bank) + stake + extra).toString();
   }
   return next;
 }
@@ -159,4 +158,9 @@ export function openBetCount(books: Books): number {
 /** Bets waiting for a fresh entropy sample after rejection. */
 export function rerequestCount(books: Books): number {
   return books.bets.filter((b) => b.status === "rerequest").length;
+}
+
+/** Bets already settled to a pocket. */
+export function resolvedBetCount(books: Books): number {
+  return books.bets.filter((b) => b.status === "resolved").length;
 }
