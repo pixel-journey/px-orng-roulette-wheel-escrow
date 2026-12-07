@@ -170,3 +170,14 @@ export function resolvedBetCount(books: Books): number {
 export function isEmptyBooks(books: Books): boolean {
   return books.bets.length === 0;
 }
+
+/** True when at least one bet is still open. */
+export function hasOpenBets(books: Books): boolean {
+  return openBetCount(books) > 0;
+}
+
+/** True when every placed bet is resolved (false on empty books). */
+export function isAllResolved(books: Books): boolean {
+  if (books.bets.length === 0) return false;
+  return openBetCount(books) === 0 && rerequestCount(books) === 0;
+}
